@@ -1,0 +1,3 @@
+feedbackhat.vjbe.net {
+	import laravel_app "feedbackhat.vjbe.net"
+}
