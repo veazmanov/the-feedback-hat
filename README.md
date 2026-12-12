@@ -2,7 +2,7 @@
 
 A no-login web app that pairs people up for feedback.
 
-Start a session and you get a private link like `/s/k3x9pwa`. Add each person's name and email, and the app
+Start a session and you get a private link like `/s/k3x9pwa`. Add each person's name (email is optional), and the app
 works out who gives feedback to whom: everyone gets feedback from three other people (two if there are only
 three of you, one if there are only two), and everyone gives as much feedback as they get. Nobody is asked
 for feedback on themselves. "Shake the hat" draws again.

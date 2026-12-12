@@ -19,8 +19,8 @@
         <label class="sr-only" for="name">Name</label>
         <input id="name" name="name" value="{{ old('name') }}" placeholder="Name" required autofocus
                class="flex-1 rounded-md border-line bg-paper text-ink placeholder:text-muted focus:border-accent focus:ring-accent">
-        <label class="sr-only" for="email">Email</label>
-        <input id="email" name="email" type="email" value="{{ old('email') }}" placeholder="Email" required
+        <label class="sr-only" for="email">Email (optional)</label>
+        <input id="email" name="email" type="email" value="{{ old('email') }}" placeholder="Email (optional)"
                class="flex-1 rounded-md border-line bg-paper text-ink placeholder:text-muted focus:border-accent focus:ring-accent">
         <button class="rounded-md bg-ink text-paper px-4 py-2 font-medium hover:opacity-90 cursor-pointer">Add</button>
     </form>
@@ -61,7 +61,9 @@
                 <li class="py-3 flex gap-4 justify-between">
                     <div class="min-w-0">
                         <p class="font-medium">{{ $row['person']->name }}
-                            <span class="font-normal text-sm text-muted break-all">{{ $row['person']->email }}</span></p>
+                            @if ($row['person']->email)
+                                <span class="font-normal text-sm text-muted break-all">{{ $row['person']->email }}</span>
+                            @endif</p>
                         @if ($row['from']->isNotEmpty())
                             <p class="text-sm"><span class="text-muted">Gets feedback from</span>
                                 {{ $row['from']->pluck('name')->join(', ', ' and ') }}</p>

@@ -36,12 +36,13 @@ class FeedbackSessionController extends Controller
 
     public function addPerson(Request $request, FeedbackSession $session): RedirectResponse
     {
-        $request->merge(['email' => strtolower(trim((string) $request->input('email')))]);
+        $email = strtolower(trim((string) $request->input('email')));
+        $request->merge(['email' => $email === '' ? null : $email]);
 
         $data = $request->validate([
             'name' => ['required', 'string', 'max:100'],
             'email' => [
-                'required', 'email', 'max:255',
+                'nullable', 'email', 'max:255',
                 Rule::unique('participants')->where('feedback_session_id', $session->id),
             ],
         ], [

@@ -29,12 +29,22 @@ it('adds a person with a name and email', function () {
         ->toBe(['name' => 'Ada', 'email' => 'ada@example.com']);
 });
 
-it('needs a name and a valid email', function () {
+it('needs a name, and an email only if one is given must be valid', function () {
     $session = FeedbackSession::start();
 
     $this->post("/s/{$session->code}/people", ['name' => '', 'email' => 'nope'])
         ->assertSessionHasErrors(['name', 'email']);
     expect($session->participants()->count())->toBe(0);
+});
+
+it('adds a person with just a name', function () {
+    $session = FeedbackSession::start();
+
+    $this->post("/s/{$session->code}/people", ['name' => 'Ada', 'email' => '  '])->assertSessionHasNoErrors();
+    $this->post("/s/{$session->code}/people", ['name' => 'Ben'])->assertSessionHasNoErrors();
+
+    expect($session->participants()->pluck('email')->all())->toBe([null, null]);
+    $this->get("/s/{$session->code}")->assertSee('Ada')->assertSee('Ben');
 });
 
 it('does not add the same email twice to a session', function () {

@@ -5,7 +5,7 @@
 <div class="mt-8 space-y-4 leading-relaxed">
     <h1 class="text-xl font-semibold">About</h1>
     <p>The feedback hat pairs people up to give each other feedback. Start a session, add everyone’s
-        name and email, and it works out who gives feedback to whom.</p>
+        name, and their email if you like, and it works out who gives feedback to whom.</p>
     <p>Everyone gets feedback from three other people, or fewer when the group is small: two people
         each get feedback from the other, and three people each get feedback from the other two.
         Everyone also gives as much feedback as they get, so nobody ends up with more to write than

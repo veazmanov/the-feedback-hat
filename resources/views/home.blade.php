@@ -11,7 +11,7 @@
         </button>
     </form>
     <p class="max-w-sm text-sm text-muted">
-        You get a private link. Add everyone’s name and email, and each person is given
+        You get a private link. Add everyone’s name (and email, if you like), and each person is given
         two or three people to get feedback from. No accounts, no logging in.
     </p>
 </div>
